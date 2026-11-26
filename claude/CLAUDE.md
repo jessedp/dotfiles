@@ -4,7 +4,7 @@ This file is shared across machines via `~/.dotfiles/claude/` (dotbot-linked int
 
 ## Machines — check `hostname` before assuming anything local
 
-- **lehrer** — laptop, main workstation (Xorg). Dev copies of nbh_accela / atl_council.
+- **lehrer** — laptop, main workstation (Wayland since Ubuntu 26.04, 2026-11-26). Dev copies of nbh_accela / atl_council.
 - **oscar** — desktop, big cores+RAM, Tailscale exit node (Wayland). Home of atl_ledger and who_owns_atl data.
 - **oddjob** — LXC on the `zazu` Proxmox host; "network brain" (Docker: daily-digest, homepage, uptime-kuma, home-assistant…). Inventory at `/opt/control-center`.
 - **woa-2** (netcup; who-owns-atlanta.org, atl_council, nbh_accela, lastseen.me + thebaconoflife.com; `ssh woa-2` = user deploy) — the one internet-facing VPS running production sites. Reach in read-only unless explicitly told to deploy. woa-1 (GT Host) and ls2/lastseen2 (Hetzner) retired 2026-11-05. No GPU anywhere.
