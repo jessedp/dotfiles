@@ -35,6 +35,10 @@
         path: claude/skills/wrap/
         relink: true
         create: true
+    ~/.claude/skills/prompt-nav:
+        path: claude/skills/prompt-nav/
+        relink: true
+        create: true
     ~/.config/google-workspace/auth.py:
         path: google-workspace/auth.py
         create: true
