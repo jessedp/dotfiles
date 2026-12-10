@@ -50,8 +50,13 @@ Resolve the path in this order, taking the first hit:
 1. `~/Pictures/Screenshots/<name>`
 2. `~/Downloads/<name>`
 3. Current working directory
+4. `~/Pictures/Pixel7/<name>` (phone photos, `PXL_<UTC timestamp>.jpg`; Syncthing'd to lehrer, oscar and oddjob)
 
 If it's in none of those, say so rather than guessing.
+
+"The latest pixel7 photo" is the newest file in `~/Pictures/Pixel7/`; look nowhere else for it. Each photo
+has a `.half.jpg` copy that is quicker to view. The timestamp in a `PXL_` name is UTC (Atlanta is 5 hours
+behind in EST, 4 in EDT).
 
 ## Working habits
 

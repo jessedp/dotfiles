@@ -3,8 +3,9 @@
 
 Reads the hook payload on stdin. If the prompt mentions an image filename with
 no directory part (e.g. "2026-07-14_18-12.png"), look for it in
-~/Pictures/Screenshots/, then ~/Downloads/, then the cwd, and inject the first
-hit as additional context. Stays silent when nothing resolves.
+~/Pictures/Screenshots/, then ~/Downloads/, then the cwd, then ~/Pictures/Pixel7/
+(phone photos), and inject the first hit as additional context. Stays silent
+when the prompt names no image.
 """
 
 import json
@@ -35,6 +36,7 @@ def main() -> None:
         Path.home() / "Pictures" / "Screenshots",
         Path.home() / "Downloads",
         Path(cwd),
+        Path.home() / "Pictures" / "Pixel7",
     ]
 
     lines = []
@@ -53,7 +55,8 @@ def main() -> None:
 
     context = (
         "The user's message mentions image filename(s) with no directory part. "
-        "Resolved against ~/Pictures/Screenshots/, then ~/Downloads/, then the cwd:\n"
+        "Resolved against ~/Pictures/Screenshots/, then ~/Downloads/, then the cwd, "
+        "then ~/Pictures/Pixel7/:\n"
         + "\n".join(lines)
         + "\n\nIf a path resolved, read it with the Read tool before responding — the user "
         "pasted it because they want you to look at it. If it was not found, say so rather "
