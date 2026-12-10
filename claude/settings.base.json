@@ -49,6 +49,7 @@
   "tui": "fullscreen",
   "skipDangerousModePermissionPrompt": true,
   "showMessageTimestamps": true,
+  "timeFormat": "%Y-%m-%d %H:%M",
   "autoMode": {
     "environment": [
       "### Org-wide",
