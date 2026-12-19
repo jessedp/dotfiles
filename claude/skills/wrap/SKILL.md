@@ -14,6 +14,7 @@ Goal: the user can close this session without losing anything. Be brief; this is
    - Session ID, launch directory (`pwd` at start), and `claude --resume <id>` run from that directory.
    - One line: what's done, and the single next step if any.
    - If the session drifted into several topics or was launched from the wrong tree, name that in one line so the user knows where the pieces went.
+   - Only if the user asks to move the session to the directory it should have been started from: `python3 ~/.claude/skills/wrap/session_move.py <id> <new directory>` (add `--dry-run` to see the plan first). It moves the transcript, updates the wrap record and prints the new resume command; it works from inside the session being moved.
 5. **Record the handle** so the project scanner can list open next steps without reading transcripts: `python3 ~/.claude/skills/wrap/record.py add --session <id> --cwd <launch directory> --topic "<2-5 words naming the piece of work>" --done "<what's done>" --next "<the single next step>" --due YYYY-MM-DD`.
    - `--done` and `--next` are the same text as the line printed in step 4. Leave `--next` out when there is no next step.
    - Give `--due` only when the next step has a real date (a deadline, a day to check back). Never invent one.
