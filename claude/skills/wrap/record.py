@@ -8,7 +8,7 @@ everywhere. The log is append-only: a next step is cleared by a later line, neve
 editing an old one.
 
     record.py add --session ID --cwd DIR --topic "..." --done "..." [--next "..."] [--due YYYY-MM-DD]
-    record.py open [--cwd DIR] [--json]     # next steps still open, soonest due first
+    record.py open [--cwd DIR] [--json]     # next steps still open, soonest due first, each with its resume command
     record.py close ID [ID ...]             # clear next steps (session ids, 8+ chars is enough)
 
 A session's newest line wins. Its next step is open until a later line closes it.
@@ -18,6 +18,7 @@ import argparse
 import datetime
 import json
 import os
+import shlex
 import socket
 import sys
 from pathlib import Path
@@ -81,11 +82,21 @@ def open_items(recs: list[dict]) -> list[dict]:
     return items
 
 
+def resume_command(rec: dict) -> str:
+    """The line that reopens the session. `claude --resume` needs the full id, run from the launch directory."""
+    cmd = f"claude --resume {rec['session']}"
+    if rec.get("cwd"):
+        cmd = f"cd {shlex.quote(rec['cwd'])} && {cmd}"
+    host = rec.get("host")
+    return f"{cmd}  (on {host})" if host and host != socket.gethostname() else cmd
+
+
 def show(items: list[dict]) -> None:
     for r in items:
         due = r.get("due") or "no date   "
         print(f"{due}  {r['session'][:8]}  {r.get('host', '?')}:{r.get('cwd', '?')}")
         print(f"            {r.get('topic') or '(no topic)'}: {r['next']}")
+        print(f"            resume: {resume_command(r)}")
 
 
 def valid_date(s: str) -> str:
